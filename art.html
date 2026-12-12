@@ -1,229 +1,79 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en-GB">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#070708"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet"><meta name="description" content="AKASHI visual archive — conceptual art, generative systems and experimental work.">
-<title>Art Archive — AKASHI</title>
-<style>
-:root{color-scheme:dark;--bg:#070708;--fg:#f5f3f6;--muted:#aaa4b0;--line:rgba(255,255,255,.19);--gutter:clamp(22px,4.8vw,78px);--mono:ui-monospace,SFMono-Regular,Menlo,monospace;--sans:"Manrope",Arial,Helvetica,sans-serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#070708;color:var(--fg);font-family:var(--sans);-webkit-font-smoothing:antialiased;position:relative;isolation:isolate;min-height:100vh}body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 54% 62% at var(--hot-x,78%) var(--hot-y,65%),var(--glow-a,#ff5a1f) 0%,rgba(255,40,110,.62) 28%,transparent 72%),radial-gradient(ellipse 48% 56% at 48% 72%,var(--glow-b,#7c18ff) 0%,rgba(95,0,210,.45) 35%,transparent 74%);opacity:.96;filter:saturate(1.28)}body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:none}body>header,body>main,body>footer{position:relative;z-index:1}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}.wrap{width:min(100% - 2*var(--gutter),1500px);margin:auto}.mono{font:10px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}header.header{height:92px;border-bottom:1px solid rgba(255,255,255,.16);position:relative;z-index:1001;display:flex;align-items:center;justify-content:space-between;padding:0 var(--gutter)}
-.logo{display:flex;align-items:center;width:100px;height:40px}
-.aka-mark{display:block;width:100%;height:auto;max-height:40px;overflow:visible}
-.menu-button{width:54px;height:54px;background:none;border:0;display:flex;flex-direction:column;justify-content:center;gap:7px;padding:12px;cursor:pointer}
-.menu-button span{height:2px;background:#f4f2f5;width:100%;transition:transform .22s}
-.menu-button[aria-expanded=true] span:first-child{transform:translateY(4.5px) rotate(45deg)}
-.menu-button[aria-expanded=true] span:last-child{transform:translateY(-4.5px) rotate(-45deg)}
-.menu-panel{position:absolute;z-index:1002;top:91px;right:var(--gutter);width:min(300px,calc(100vw - 2*var(--gutter)));padding:25px 28px;background:rgba(10,10,13,.96);border:1px solid var(--line);backdrop-filter:blur(18px);display:none;flex-direction:column;gap:0}
-.menu-panel.open{display:flex}
-.menu-panel a{padding:15px 0;border-bottom:1px solid rgba(255,255,255,.12);font:11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#e9e5eb}
-.menu-panel a:last-child{border-bottom:0}
-.menu-panel a:hover{color:#fff;padding-left:5px}
-.intro{padding:clamp(42px,5vw,70px) 0 42px;min-height:clamp(430px,58vw,690px);display:grid;grid-template-columns:1.1fr .9fr;grid-template-rows:auto 1fr;column-gap:5vw;align-items:center;position:relative}.intro-top{grid-column:1/-1;align-self:start}.intro h1{grid-column:1;align-self:center;font-family:var(--sans);font-size:clamp(62px,9vw,132px);font-weight:300;letter-spacing:.02em;line-height:.9;margin:0;text-transform:uppercase}.intro-bottom{grid-column:2;grid-row:2;align-self:center;display:flex;flex-direction:column;align-items:flex-start;gap:24px;border-left:2px solid rgba(255,255,255,.88);padding:4px 0 4px clamp(22px,3vw,46px);max-width:560px}.intro-bottom h2{font-size:clamp(22px,2.6vw,36px);font-weight:300;letter-spacing:.015em;line-height:1.14;margin:0}.intro-bottom p{font-size:13px;line-height:1.8;color:rgba(255,255,255,.78);max-width:420px;margin:0}.intro-top .mono:first-child{color:#f5f3f6}.intro-top .mono:last-child{color:rgba(255,255,255,.7)}.intro-top{display:flex;justify-content:space-between;gap:20px}.intro h1{font-family:"Manrope",Arial,sans-serif;font-size:clamp(58px,8.2vw,112px);font-weight:300;letter-spacing:.015em;line-height:.94;margin:38px 0 28px;text-transform:uppercase}.intro-bottom{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:end}.intro-bottom h2{font-family:"Manrope",Arial,sans-serif;font-size:clamp(20px,2.5vw,32px);font-weight:300;letter-spacing:-.035em;line-height:1.16;margin:0;max-width:570px}.intro-bottom p{font-size:13px;line-height:1.8;color:var(--muted);max-width:440px;margin:0}.bar{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:19px 0;display:flex;justify-content:space-between;align-items:center;gap:20px}.bar strong{font-size:15px;font-weight:400;letter-spacing:.02em}.archive{padding:48px 0 100px;border-top:1px solid rgba(255,255,255,.22)}.archive-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:34px}.archive-head h2{font-size:clamp(30px,4vw,54px);font-weight:300;letter-spacing:-.035em;margin:10px 0 0}.archive-head p{color:rgba(255,255,255,.76)}.archive-head h2{font-size:clamp(32px,5vw,62px);font-weight:300;letter-spacing:-.06em;margin:10px 0 0}.archive-head p{font-size:12px;line-height:1.7;color:var(--muted);max-width:330px}.filters{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:38px}.filter{border-color:rgba(255,255,255,.34);color:rgba(255,255,255,.84);padding:12px 16px}.filter:hover,.filter[aria-pressed=true]{background:#f5f3f6;color:#080808;border-color:#f5f3f6}.filter{border:1px solid var(--line);background:transparent;padding:10px 14px;color:#999;font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}.filter:hover,.filter[aria-pressed=true]{background:#eee;color:#080808;border-color:#eee}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:38px 18px}.item{grid-column:span 4;min-width:0}.item.feature{grid-column:span 4}.artwork{height:clamp(230px,29vw,410px);background:rgba(8,8,12,.72);border:1px solid rgba(255,255,255,.24);position:relative;overflow:hidden;backdrop-filter:blur(4px)}.feature .artwork{height:clamp(230px,29vw,410px)}.visual{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden}.visual:before,.visual:after{content:"";position:absolute}.v1{background:radial-gradient(ellipse at 50% 45%,#292929,#080808 72%)}.v1:before{width:52%;aspect-ratio:1;border-radius:50%;border:1px solid #ddd;box-shadow:0 0 0 22px #fff08,0 0 0 70px #fff05,0 0 65px #fff2}.v1:after{width:1px;height:130%;background:#eee8;transform:rotate(38deg)}.v2{background:radial-gradient(circle,#292929,#080808 68%)}.v2:before{width:38%;height:58%;border:1px solid #ccc;transform:rotate(45deg);box-shadow:0 0 0 22px #fff08,0 0 0 68px #fff05}.v2:after{width:65%;height:1px;background:#eee;transform:rotate(-32deg)}.v3{background:linear-gradient(145deg,#151515,#080808 70%)}.v3:before{width:55%;height:55%;border:1px solid #bbb;border-radius:50%;box-shadow:inset 0 0 65px #fff1,0 0 65px #fff1}.v3:after{width:80%;height:1px;background:#aaa;transform:rotate(25deg)}.v4{background:radial-gradient(circle at 50%,#292929,#080808 70%)}.v4:before{width:50%;height:50%;border:1px solid #ddd;transform:rotate(45deg);box-shadow:0 0 0 18px #fff09,0 0 0 56px #fff05}.v4:after{height:130%;width:1px;background:#ddd;transform:rotate(52deg)}.v5{background:linear-gradient(135deg,#1a1a1a,#080808)}.v5:before{width:65%;height:65%;border:1px solid #ccc;transform:rotate(45deg);box-shadow:0 0 0 20px #fff08}.v5:after{height:1px;width:90%;background:#ccc;transform:rotate(-45deg)}.v6{background:radial-gradient(ellipse,#252525,#080808 72%)}.v6:before{width:70%;height:1px;background:#ddd;box-shadow:0 18px #fff2,0 -18px #fff2,0 36px #fff1,0 -36px #fff1;transform:rotate(-25deg)}.v6:after{width:34%;height:75%;border:1px solid #aaa;transform:skewY(-25deg)}.v7{background:radial-gradient(circle,#202020,#080808 70%)}.v7:before{width:60%;aspect-ratio:1;border:1px solid #ddd;border-radius:50%;box-shadow:0 0 0 14px #fff08,0 0 0 45px #fff04}.v7:after{height:1px;width:80%;background:#ddd;transform:rotate(55deg)}.v8{background:linear-gradient(135deg,#171717,#090909)}.v8:before{width:45%;height:70%;border:1px solid #ddd;border-radius:50% 50% 4% 4%;transform:rotate(35deg)}.v8:after{width:1px;height:120%;background:#aaa;transform:rotate(-35deg)}.tag{position:absolute;top:14px;left:14px;z-index:2;border:1px solid #ffffff30;background:#080808aa;padding:7px 9px;font:8px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#ccc}.caption{padding:14px 1px 0;display:flex;justify-content:space-between;gap:12px}.caption h3{font-family:"Manrope",Arial,sans-serif;font-size:18px;font-weight:400;letter-spacing:-.025em;margin:5px 0}.caption .mono{font-size:8px}.caption .arrow{color:#aaa}.item[hidden]{display:none}.empty{display:none;padding:48px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px;line-height:1.7}.empty.show{display:block}.note{border-top:1px solid var(--line);margin-top:55px;padding-top:18px;max-width:760px;font-size:11px;line-height:1.8;color:var(--muted)}footer{border-top:1px solid rgba(255,255,255,.16);padding:22px 0}.foot{display:flex;justify-content:space-between;gap:20px;align-items:center}.foot .mono{font-size:9px;letter-spacing:.13em}.foot a{font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#aaa}
-@media(max-width:780px){header.header{height:82px}.logo{width:75px;height:32px}.aka-mark{max-height:32px}.menu-panel{top:81px}.intro{min-height:0;display:flex;flex-direction:column;align-items:stretch;gap:56px;padding:38px 0 48px}.intro h1{font-size:clamp(54px,14vw,90px);margin:0}.intro-bottom{border-left:2px solid rgba(255,255,255,.88);padding:4px 0 4px 20px;gap:17px;max-width:100%}.intro-bottom h2{font-size:clamp(21px,5.5vw,30px)}header{height:82px}.logo{width:75px;height:32px}.aka-mark{max-height:32px}.menu-panel{top:69px}.head-right>a{display:none}.intro-bottom{grid-template-columns:1fr;gap:16px}.archive-head{align-items:flex-start;flex-direction:column}.grid{grid-template-columns:repeat(2,1fr);gap:28px 12px}.item,.item.feature{grid-column:span 1}.item.feature:first-child{grid-column:span 1}.feature .artwork{height:clamp(220px,48vw,340px)}.artwork{height:clamp(220px,48vw,340px)}.bar{align-items:flex-start;flex-direction:column}.foot{align-items:flex-start;flex-direction:column}}
-@media(max-width:480px){.intro h1{font-size:clamp(50px,14vw,72px);margin-top:0}.grid{grid-template-columns:1fr}.item,.item.feature,.item.feature:first-child{grid-column:span 1}.artwork,.feature .artwork{height:330px}.intro-top .mono:last-child{display:none}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
-
-/* Collection index and image viewer */
-.archive{padding-top:42px}.archive-head{margin-bottom:28px}.collection-list{border-top:1px solid var(--line)}
-.collection{border-bottom:1px solid var(--line)}
-.collection-toggle{width:100%;display:grid;grid-template-columns:54px minmax(0,1fr) auto 34px;align-items:center;gap:18px;padding:25px 2px;background:none;border:0;text-align:left;cursor:pointer}
-.collection-number{font:10px var(--mono);letter-spacing:.1em;color:var(--muted)}
-.collection-name{font-size:clamp(18px,2.2vw,27px);font-weight:300;letter-spacing:-.035em}
-.collection-type{font:9px var(--mono);letter-spacing:.1em;color:var(--muted)}
-.collection-icon{font-size:24px;font-weight:300;text-align:right;color:#aaa;transition:transform .25s}
-.collection-toggle[aria-expanded=true] .collection-icon{transform:rotate(45deg);color:#fff}
-.collection-toggle:hover .collection-name{color:#d9c8ff}
-.collection-panel{padding:4px 0 28px 72px}
-.collection-panel[hidden]{display:none}
-.gallery-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.gallery-thumb{position:relative;display:block;width:100%;padding:12px;border:1px solid rgba(255,255,255,.12);background:rgba(8,8,12,.55);overflow:hidden;cursor:zoom-in;aspect-ratio:1/1}
-.gallery-thumb img{display:block;width:100%;height:100%;object-fit:contain;transition:opacity .3s ease}
-.gallery-thumb:hover img{opacity:.82}
-.thumb-index{position:absolute;left:10px;bottom:9px;padding:5px 7px;background:#080808b8;color:#fff;font:9px var(--mono)}
-.collection-foot{display:flex;justify-content:space-between;margin-top:18px}
-.pending{padding:24px 0 18px;color:var(--muted)}
-.lightbox{position:fixed;inset:0;z-index:30;background:rgba(5,5,7,.97);display:grid;grid-template-columns:64px minmax(0,1fr) 64px;align-items:center;gap:18px;padding:64px clamp(14px,4vw,60px) 30px}
-.lightbox[hidden]{display:none}
-.lightbox-close{position:absolute;right:clamp(16px,4vw,60px);top:14px;border:0;background:none;color:#fff;font-size:36px;font-weight:200;cursor:pointer}
-.lightbox-prev,.lightbox-next{border:1px solid #ffffff38;background:transparent;color:#fff;width:48px;height:48px;border-radius:50%;font-size:22px;cursor:pointer;justify-self:center}
-.lightbox-figure{margin:0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:16px;height:100%;justify-content:center}
-.lightbox-figure img{display:block;max-width:100%;max-height:calc(100vh - 150px);width:auto;height:auto;object-fit:contain}
-.lightbox-figure figcaption{width:min(100%,1100px);display:flex;justify-content:space-between;gap:16px;color:#eee;font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase}
-body.viewer-open{overflow:hidden}
-@media(max-width:700px){
- .collection-toggle{grid-template-columns:30px minmax(0,1fr) 26px;gap:10px;padding:22px 0}
- .collection-type{grid-column:2;grid-row:2;margin-top:-5px}
- .collection-icon{grid-column:3;grid-row:1/3}
- .collection-name{font-size:19px}
- .collection-panel{padding:2px 0 22px}
- .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
- .gallery-thumb{padding:8px}
- .lightbox{grid-template-columns:34px minmax(0,1fr) 34px;gap:5px;padding:60px 8px 22px}
- .lightbox-prev,.lightbox-next{width:32px;height:32px;font-size:17px}
- .lightbox-figure img{max-width:100%;max-height:calc(100vh - 130px)}
- .lightbox-figure figcaption{font-size:8px}
-}
-
-.intro{grid-template-columns:1fr;grid-template-rows:auto auto;min-height:0;gap:18px}
-.intro h1{grid-column:1;grid-row:1;margin:38px 0 28px}
-.intro-bottom{grid-column:1;grid-row:2;max-width:900px;margin-left:0}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Art — AKASHI30 | AKA30STUDIO</title>
+  <meta name="description" content="Selected works by Akashi. Art is for looking — no prices on portfolio pages.">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<header class="header">
-  <a class="logo" href="index.html" aria-label="AKASHI home"><svg class="aka-mark" viewBox="0 0 1246 245" role="img" aria-label="AKA monogram" xmlns="http://www.w3.org/2000/svg"><g fill="#f5f3f6"><path d="M192,233 L357,234 L469,233 L469,231 L394,161 L385,159 L288,159 L277,162 L267,168 Z"/><path d="M745,158 L817,224 L834,233 L1056,232 L985,163 L973,158 L844,156 Z"/><path d="M720,140 L723,143 L740,145 L852,144 L866,136 L915,95 L924,91 L934,91 L943,95 L1085,227 L1098,233 L1231,233 L1082,100 L994,18 L981,12 L880,13 L849,35 Z"/><path d="M14,233 L92,234 L139,233 L155,230 L176,215 L310,104 L330,91 L343,91 L351,95 L455,190 L502,230 L519,233 L635,232 L635,230 L473,82 L395,14 L389,12 L287,12 L272,21 Z"/><path d="M539,115 L544,122 L651,219 L666,230 L702,233 L799,232 L795,225 L685,126 L685,118 L843,11 L687,9 L681,11 Z"/><path d="M422,10 L527,104 L546,89 L548,9 Z"/></g></svg></a>
-  <button class="menu-button" aria-label="Open menu" aria-expanded="false" aria-controls="menu-panel"><span></span><span></span></button>
-  <nav class="menu-panel" id="menu-panel" aria-label="Site menu">
-  <a href="index.html">Home</a>
-  <a href="art.html">Archive</a>
-  <a href="about.html">About</a>
- </nav>
- </header>
-<main>
-<section class="intro wrap"><h1>ARCHIVE</h1><div class="intro-bottom"><h2>Selected visual works and creative systems.</h2><p>A growing collection of conceptual artwork, generative experiments and visual explorations developed under the AKA identity.</p></div></section>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
-<section class="archive wrap">
-<div class="archive-head"><div><h2>Collections.</h2></div><p>Select a collection to explore its artworks examples.</p></div>
-<div class="collection-list" id="collection-list">
-<article class="collection is-ready">
-<button class="collection-toggle" type="button" aria-expanded="false" aria-controls="collection-01"><span class="collection-number">01</span><span class="collection-name">The Price Of Existence</span><span class="collection-type">CONCEPTUAL</span><span class="collection-icon" aria-hidden="true">+</span></button>
-<div class="collection-panel" id="collection-01" hidden><div class="gallery-grid">
-<button class="gallery-thumb" type="button" data-index="0" aria-label="Open artwork 1"><img src="https://aka30art.github.io/akawebsite/assets/archive/01-the-price-of-existence/14AA1CFB-12D4-403F-BB08-04397ABAD0AD.jpeg" alt="The Price Of Existence — artwork 1" loading="lazy"><span class="thumb-index">01</span></button>
-<button class="gallery-thumb" type="button" data-index="1" aria-label="Open artwork 2"><img src="https://aka30art.github.io/akawebsite/assets/archive/01-the-price-of-existence/54C6AD1C-2EC2-4C93-9533-66E546D1715B.jpeg" alt="The Price Of Existence — artwork 2" loading="lazy"><span class="thumb-index">02</span></button>
-<button class="gallery-thumb" type="button" data-index="2" aria-label="Open artwork 3"><img src="https://aka30art.github.io/akawebsite/assets/archive/01-the-price-of-existence/59C94CC0-1558-4EEB-8C90-91013C117B19.jpeg" alt="The Price Of Existence — artwork 3" loading="lazy"><span class="thumb-index">03</span></button>
-<button class="gallery-thumb" type="button" data-index="3" aria-label="Open artwork 4"><img src="https://aka30art.github.io/akawebsite/assets/archive/01-the-price-of-existence/95A3170E-DBB4-43DC-82EE-C1B9551102E6.jpeg" alt="The Price Of Existence — artwork 4" loading="lazy"><span class="thumb-index">04</span></button>
-<button class="gallery-thumb" type="button" data-index="4" aria-label="Open artwork 5"><img src="https://aka30art.github.io/akawebsite/assets/archive/01-the-price-of-existence/A2D97F15-B056-4FEC-A5D2-FC62C1B7816B.jpeg" alt="The Price Of Existence — artwork 5" loading="lazy"><span class="thumb-index">05</span></button>
-<button class="gallery-thumb" type="button" data-index="5" aria-label="Open artwork 6"><img src="https://aka30art.github.io/akawebsite/assets/archive/01-the-price-of-existence/D0068A0E-CA92-4150-8C55-3696940D4DC3.jpeg" alt="The Price Of Existence — artwork 6" loading="lazy"><span class="thumb-index">06</span></button>
-<button class="gallery-thumb" type="button" data-index="6" aria-label="Open artwork 7"><img src="https://aka30art.github.io/akawebsite/assets/archive/01-the-price-of-existence/EFF33A5A-0F6F-41C8-A6F3-A9E16906C0B8.jpeg" alt="The Price Of Existence — artwork 7" loading="lazy"><span class="thumb-index">07</span></button>
-<button class="gallery-thumb" type="button" data-index="7" aria-label="Open artwork 8"><img src="https://aka30art.github.io/akawebsite/assets/archive/01-the-price-of-existence/FCA9C47D-939C-4826-9967-2B142E34DFDF.jpeg" alt="The Price Of Existence — artwork 8" loading="lazy"><span class="thumb-index">08</span></button>
-</div><div class="collection-foot"><span class="mono">THE PRICE OF EXISTENCE</span><span class="mono">08 WORKS</span></div></div>
-</article>
-<article class="collection"><button class="collection-toggle" type="button" aria-expanded="false" aria-controls="collection-02"><span class="collection-number">02</span><span class="collection-name">What makes human a person?</span><span class="collection-type">CONCEPTUAL</span><span class="collection-icon" aria-hidden="true">+</span></button><div class="collection-panel" id="collection-02" hidden><div class="gallery-grid">
-<button class="gallery-thumb" type="button" data-index="0" aria-label="Open artwork 1"><img src="https://aka30art.github.io/akawebsite/assets/archive/02-what-makes-a-human-a-person/300D261F-57A4-437B-B1E8-DFA6BCA9CC52.jpeg" alt="What makes human a person? — artwork 1" loading="lazy"><span class="thumb-index">01</span></button>
-<button class="gallery-thumb" type="button" data-index="1" aria-label="Open artwork 2"><img src="https://aka30art.github.io/akawebsite/assets/archive/02-what-makes-a-human-a-person/31BA5882-0965-4055-BDB8-DBA0721D10FA.jpeg" alt="What makes human a person? — artwork 2" loading="lazy"><span class="thumb-index">02</span></button>
-<button class="gallery-thumb" type="button" data-index="2" aria-label="Open artwork 3"><img src="https://aka30art.github.io/akawebsite/assets/archive/02-what-makes-a-human-a-person/562176CF-71CB-4E16-B8BA-57DE4A379A32.jpeg" alt="What makes human a person? — artwork 3" loading="lazy"><span class="thumb-index">03</span></button>
-<button class="gallery-thumb" type="button" data-index="3" aria-label="Open artwork 4"><img src="https://aka30art.github.io/akawebsite/assets/archive/02-what-makes-a-human-a-person/C470536F-3A44-4D65-AF0B-99296B84F2EC.jpeg" alt="What makes human a person? — artwork 4" loading="lazy"><span class="thumb-index">04</span></button>
-</div><div class="collection-foot"><span class="mono">WHAT MAKES HUMAN A PERSON?</span><span class="mono">04 WORKS</span></div></div></article>
-<article class="collection"><button class="collection-toggle" type="button" aria-expanded="false" aria-controls="collection-03"><span class="collection-number">03</span><span class="collection-name">Vortex Lines</span><span class="collection-type">GENERATIVE</span><span class="collection-icon" aria-hidden="true">+</span></button><div class="collection-panel" id="collection-03" hidden><div class="gallery-grid">
-<button class="gallery-thumb" type="button" data-index="0" aria-label="Open artwork 1"><img src="https://aka30art.github.io/akawebsite/assets/archive/03-vortex-lines/VortexLines-seed-37959522-4000px.png" alt="Vortex Lines — artwork 1" loading="lazy"><span class="thumb-index">01</span></button>
-<button class="gallery-thumb" type="button" data-index="1" aria-label="Open artwork 2"><img src="https://aka30art.github.io/akawebsite/assets/archive/03-vortex-lines/VortexLines-seed-47425-4000px.png" alt="Vortex Lines — artwork 2" loading="lazy"><span class="thumb-index">02</span></button>
-<button class="gallery-thumb" type="button" data-index="2" aria-label="Open artwork 3"><img src="https://aka30art.github.io/akawebsite/assets/archive/03-vortex-lines/VortexLines-seed-52897550-4000px.png" alt="Vortex Lines — artwork 3" loading="lazy"><span class="thumb-index">03</span></button>
-<button class="gallery-thumb" type="button" data-index="3" aria-label="Open artwork 4"><img src="https://aka30art.github.io/akawebsite/assets/archive/03-vortex-lines/VortexLines-seed-75064770-4000px.png" alt="Vortex Lines — artwork 4" loading="lazy"><span class="thumb-index">04</span></button>
-<button class="gallery-thumb" type="button" data-index="4" aria-label="Open artwork 5"><img src="https://aka30art.github.io/akawebsite/assets/archive/03-vortex-lines/VortexLines-seed-78133535-4000px.png" alt="Vortex Lines — artwork 5" loading="lazy"><span class="thumb-index">05</span></button>
-<button class="gallery-thumb" type="button" data-index="5" aria-label="Open artwork 6"><img src="https://aka30art.github.io/akawebsite/assets/archive/03-vortex-lines/VortexLines-seed-82095589-4000px.png" alt="Vortex Lines — artwork 6" loading="lazy"><span class="thumb-index">06</span></button>
-<button class="gallery-thumb" type="button" data-index="6" aria-label="Open artwork 7"><img src="https://aka30art.github.io/akawebsite/assets/archive/03-vortex-lines/VortexLines-seed-84335958-4000px.png" alt="Vortex Lines — artwork 7" loading="lazy"><span class="thumb-index">07</span></button>
-<button class="gallery-thumb" type="button" data-index="7" aria-label="Open artwork 8"><img src="https://aka30art.github.io/akawebsite/assets/archive/03-vortex-lines/VortexLines-seed-85205270-4000px.png" alt="Vortex Lines — artwork 8" loading="lazy"><span class="thumb-index">08</span></button>
-</div><div class="collection-foot"><span class="mono">VORTEX LINES</span><span class="mono">08 WORKS</span></div></div></article>
-<article class="collection"><button class="collection-toggle" type="button" aria-expanded="false" aria-controls="collection-04"><span class="collection-number">04</span><span class="collection-name">AirField</span><span class="collection-type">GENERATIVE</span><span class="collection-icon" aria-hidden="true">+</span></button><div class="collection-panel" id="collection-04" hidden><div class="gallery-grid">
-<button class="gallery-thumb" type="button" data-index="0" aria-label="Open artwork 1"><img src="https://aka30art.github.io/akawebsite/assets/archive/04-airfield/2FB8BD78-BEEF-4674-8F6E-4AFB6006F1B3.jpeg" alt="AirField — artwork 1" loading="lazy"><span class="thumb-index">01</span></button>
-<button class="gallery-thumb" type="button" data-index="1" aria-label="Open artwork 2"><img src="https://aka30art.github.io/akawebsite/assets/archive/04-airfield/684AD957-7BBE-4C6D-A040-9FF6953A722E.jpeg" alt="AirField — artwork 2" loading="lazy"><span class="thumb-index">02</span></button>
-<button class="gallery-thumb" type="button" data-index="2" aria-label="Open artwork 3"><img src="https://aka30art.github.io/akawebsite/assets/archive/04-airfield/7BF7274E-C0E8-4E70-AC8C-B7CBC988E95F.jpeg" alt="AirField — artwork 3" loading="lazy"><span class="thumb-index">03</span></button>
-<button class="gallery-thumb" type="button" data-index="3" aria-label="Open artwork 4"><img src="https://aka30art.github.io/akawebsite/assets/archive/04-airfield/9BE4AAE1-6A3B-40A8-AE9D-B560E38F2164.jpeg" alt="AirField — artwork 4" loading="lazy"><span class="thumb-index">04</span></button>
-<button class="gallery-thumb" type="button" data-index="4" aria-label="Open artwork 5"><img src="https://aka30art.github.io/akawebsite/assets/archive/04-airfield/A6EE730F-E56F-4A3C-8726-5A6FC652DFE3.jpeg" alt="AirField — artwork 5" loading="lazy"><span class="thumb-index">05</span></button>
-<button class="gallery-thumb" type="button" data-index="5" aria-label="Open artwork 6"><img src="https://aka30art.github.io/akawebsite/assets/archive/04-airfield/CCB01AC9-9543-46BF-9313-F679D6CCF27A.jpeg" alt="AirField — artwork 6" loading="lazy"><span class="thumb-index">06</span></button>
-<button class="gallery-thumb" type="button" data-index="6" aria-label="Open artwork 7"><img src="https://aka30art.github.io/akawebsite/assets/archive/04-airfield/CCCE619A-2A78-476F-87B3-09C909B633C6.jpeg" alt="AirField — artwork 7" loading="lazy"><span class="thumb-index">07</span></button>
-<button class="gallery-thumb" type="button" data-index="7" aria-label="Open artwork 8"><img src="https://aka30art.github.io/akawebsite/assets/archive/04-airfield/F70AC935-842F-41A6-BE54-63BA06104268.jpeg" alt="AirField — artwork 8" loading="lazy"><span class="thumb-index">08</span></button>
-</div><div class="collection-foot"><span class="mono">AIRFIELD</span><span class="mono">08 WORKS</span></div></div></article>
-<article class="collection"><button class="collection-toggle" type="button" aria-expanded="false" aria-controls="collection-05"><span class="collection-number">05</span><span class="collection-name">ExNihilo</span><span class="collection-type">GENERATIVE / NFT</span><span class="collection-icon" aria-hidden="true">+</span></button><div class="collection-panel" id="collection-05" hidden><div class="gallery-grid">
-<button class="gallery-thumb" type="button" data-index="0" aria-label="Open artwork 1"><img src="https://aka30art.github.io/akawebsite/assets/archive/05-exnihilo/IMG_2944.webp" alt="ExNihilo — artwork 1" loading="lazy"><span class="thumb-index">01</span></button>
-<button class="gallery-thumb" type="button" data-index="1" aria-label="Open artwork 2"><img src="https://aka30art.github.io/akawebsite/assets/archive/05-exnihilo/IMG_3072.webp" alt="ExNihilo — artwork 2" loading="lazy"><span class="thumb-index">02</span></button>
-<button class="gallery-thumb" type="button" data-index="2" aria-label="Open artwork 3"><img src="https://aka30art.github.io/akawebsite/assets/archive/05-exnihilo/IMG_3535.webp" alt="ExNihilo — artwork 3" loading="lazy"><span class="thumb-index">03</span></button>
-<button class="gallery-thumb" type="button" data-index="3" aria-label="Open artwork 4"><img src="https://aka30art.github.io/akawebsite/assets/archive/05-exnihilo/IMG_3772.webp" alt="ExNihilo — artwork 4" loading="lazy"><span class="thumb-index">04</span></button>
-<button class="gallery-thumb" type="button" data-index="4" aria-label="Open artwork 5"><img src="https://aka30art.github.io/akawebsite/assets/archive/05-exnihilo/IMG_3773.webp" alt="ExNihilo — artwork 5" loading="lazy"><span class="thumb-index">05</span></button>
-<button class="gallery-thumb" type="button" data-index="5" aria-label="Open artwork 6"><img src="https://aka30art.github.io/akawebsite/assets/archive/05-exnihilo/IMG_3815.webp" alt="ExNihilo — artwork 6" loading="lazy"><span class="thumb-index">06</span></button>
-<button class="gallery-thumb" type="button" data-index="6" aria-label="Open artwork 7"><img src="https://aka30art.github.io/akawebsite/assets/archive/05-exnihilo/IMG_4208.webp" alt="ExNihilo — artwork 7" loading="lazy"><span class="thumb-index">07</span></button>
-<button class="gallery-thumb" type="button" data-index="7" aria-label="Open artwork 8"><img src="https://aka30art.github.io/akawebsite/assets/archive/05-exnihilo/IMG_4214.webp" alt="ExNihilo — artwork 8" loading="lazy"><span class="thumb-index">08</span></button>
-</div><div class="collection-foot"><span class="mono">EXNIHILO</span><span class="mono">08 WORKS</span></div></div></article>
-<article class="collection"><button class="collection-toggle" type="button" aria-expanded="false" aria-controls="collection-06"><span class="collection-number">06</span><span class="collection-name">FINITE INFINITY</span><span class="collection-type">GENERATIVE</span><span class="collection-icon" aria-hidden="true">+</span></button><div class="collection-panel" id="collection-06" hidden><div class="gallery-grid">
-<button class="gallery-thumb" type="button" data-index="0" aria-label="Open artwork 1"><img src="https://aka30art.github.io/akawebsite/assets/archive/06-finite-infinity/FiniteInfinity-0001.png" alt="FINITE INFINITY — artwork 1" loading="lazy"><span class="thumb-index">01</span></button>
-<button class="gallery-thumb" type="button" data-index="1" aria-label="Open artwork 2"><img src="https://aka30art.github.io/akawebsite/assets/archive/06-finite-infinity/FiniteInfinity-0002.png" alt="FINITE INFINITY — artwork 2" loading="lazy"><span class="thumb-index">02</span></button>
-<button class="gallery-thumb" type="button" data-index="2" aria-label="Open artwork 3"><img src="https://aka30art.github.io/akawebsite/assets/archive/06-finite-infinity/FiniteInfinity-0003.png" alt="FINITE INFINITY — artwork 3" loading="lazy"><span class="thumb-index">03</span></button>
-<button class="gallery-thumb" type="button" data-index="3" aria-label="Open artwork 4"><img src="https://aka30art.github.io/akawebsite/assets/archive/06-finite-infinity/FiniteInfinity-0004.png" alt="FINITE INFINITY — artwork 4" loading="lazy"><span class="thumb-index">04</span></button>
-<button class="gallery-thumb" type="button" data-index="4" aria-label="Open artwork 5"><img src="https://aka30art.github.io/akawebsite/assets/archive/06-finite-infinity/FiniteInfinity-0005.png" alt="FINITE INFINITY — artwork 5" loading="lazy"><span class="thumb-index">05</span></button>
-<button class="gallery-thumb" type="button" data-index="5" aria-label="Open artwork 6"><img src="https://aka30art.github.io/akawebsite/assets/archive/06-finite-infinity/FiniteInfinity-0006.png" alt="FINITE INFINITY — artwork 6" loading="lazy"><span class="thumb-index">06</span></button>
-<button class="gallery-thumb" type="button" data-index="6" aria-label="Open artwork 7"><img src="https://aka30art.github.io/akawebsite/assets/archive/06-finite-infinity/FiniteInfinity-0007.png" alt="FINITE INFINITY — artwork 7" loading="lazy"><span class="thumb-index">07</span></button>
-<button class="gallery-thumb" type="button" data-index="7" aria-label="Open artwork 8"><img src="https://aka30art.github.io/akawebsite/assets/archive/06-finite-infinity/FiniteInfinity-0008.png" alt="FINITE INFINITY — artwork 8" loading="lazy"><span class="thumb-index">08</span></button>
-<button class="gallery-thumb" type="button" data-index="8" aria-label="Open artwork 9"><img src="https://aka30art.github.io/akawebsite/assets/archive/06-finite-infinity/FiniteInfinity-0009.png" alt="FINITE INFINITY — artwork 9" loading="lazy"><span class="thumb-index">09</span></button>
-<button class="gallery-thumb" type="button" data-index="9" aria-label="Open artwork 10"><img src="https://aka30art.github.io/akawebsite/assets/archive/06-finite-infinity/FiniteInfinity-0010.png" alt="FINITE INFINITY — artwork 10" loading="lazy"><span class="thumb-index">10</span></button>
-<button class="gallery-thumb" type="button" data-index="10" aria-label="Open artwork 11"><img src="https://aka30art.github.io/akawebsite/assets/archive/06-finite-infinity/FiniteInfinity-0011.png" alt="FINITE INFINITY — artwork 11" loading="lazy"><span class="thumb-index">11</span></button>
-<button class="gallery-thumb" type="button" data-index="11" aria-label="Open artwork 12"><img src="https://aka30art.github.io/akawebsite/assets/archive/06-finite-infinity/FiniteInfinity-0012.png" alt="FINITE INFINITY — artwork 12" loading="lazy"><span class="thumb-index">12</span></button>
-<button class="gallery-thumb" type="button" data-index="12" aria-label="Open artwork 13"><img src="https://aka30art.github.io/akawebsite/assets/archive/06-finite-infinity/FiniteInfinity-0013.png" alt="FINITE INFINITY — artwork 13" loading="lazy"><span class="thumb-index">13</span></button>
-<button class="gallery-thumb" type="button" data-index="13" aria-label="Open artwork 14"><img src="https://aka30art.github.io/akawebsite/assets/archive/06-finite-infinity/FiniteInfinity-0014.png" alt="FINITE INFINITY — artwork 14" loading="lazy"><span class="thumb-index">14</span></button>
-<button class="gallery-thumb" type="button" data-index="14" aria-label="Open artwork 15"><img src="https://aka30art.github.io/akawebsite/assets/archive/06-finite-infinity/FiniteInfinity-0015.png" alt="FINITE INFINITY — artwork 15" loading="lazy"><span class="thumb-index">15</span></button>
-<button class="gallery-thumb" type="button" data-index="15" aria-label="Open artwork 16"><img src="https://aka30art.github.io/akawebsite/assets/archive/06-finite-infinity/FiniteInfinity-0016.png" alt="FINITE INFINITY — artwork 16" loading="lazy"><span class="thumb-index">16</span></button>
-<button class="gallery-thumb" type="button" data-index="16" aria-label="Open artwork 17"><img src="https://aka30art.github.io/akawebsite/assets/archive/06-finite-infinity/FiniteInfinity-0017.png" alt="FINITE INFINITY — artwork 17" loading="lazy"><span class="thumb-index">17</span></button>
-<button class="gallery-thumb" type="button" data-index="17" aria-label="Open artwork 18"><img src="https://aka30art.github.io/akawebsite/assets/archive/06-finite-infinity/FiniteInfinity-0018.png" alt="FINITE INFINITY — artwork 18" loading="lazy"><span class="thumb-index">18</span></button>
-<button class="gallery-thumb" type="button" data-index="18" aria-label="Open artwork 19"><img src="https://aka30art.github.io/akawebsite/assets/archive/06-finite-infinity/FiniteInfinity-0019.png" alt="FINITE INFINITY — artwork 19" loading="lazy"><span class="thumb-index">19</span></button>
-<button class="gallery-thumb" type="button" data-index="19" aria-label="Open artwork 20"><img src="https://aka30art.github.io/akawebsite/assets/archive/06-finite-infinity/FiniteInfinity-0020.png" alt="FINITE INFINITY — artwork 20" loading="lazy"><span class="thumb-index">20</span></button>
-<button class="gallery-thumb" type="button" data-index="20" aria-label="Open artwork 21"><img src="https://aka30art.github.io/akawebsite/assets/archive/06-finite-infinity/FiniteInfinity-0021.png" alt="FINITE INFINITY — artwork 21" loading="lazy"><span class="thumb-index">21</span></button>
-<button class="gallery-thumb" type="button" data-index="21" aria-label="Open artwork 22"><img src="https://aka30art.github.io/akawebsite/assets/archive/06-finite-infinity/FiniteInfinity-0022.png" alt="FINITE INFINITY — artwork 22" loading="lazy"><span class="thumb-index">22</span></button>
-<button class="gallery-thumb" type="button" data-index="22" aria-label="Open artwork 23"><img src="https://aka30art.github.io/akawebsite/assets/archive/06-finite-infinity/FiniteInfinity-0023.png" alt="FINITE INFINITY — artwork 23" loading="lazy"><span class="thumb-index">23</span></button>
-<button class="gallery-thumb" type="button" data-index="23" aria-label="Open artwork 24"><img src="https://aka30art.github.io/akawebsite/assets/archive/06-finite-infinity/FiniteInfinity-0024.png" alt="FINITE INFINITY — artwork 24" loading="lazy"><span class="thumb-index">24</span></button>
-<button class="gallery-thumb" type="button" data-index="24" aria-label="Open artwork 25"><img src="https://aka30art.github.io/akawebsite/assets/archive/06-finite-infinity/FiniteInfinity-0025.png" alt="FINITE INFINITY — artwork 25" loading="lazy"><span class="thumb-index">25</span></button>
-<button class="gallery-thumb" type="button" data-index="25" aria-label="Open artwork 26"><img src="https://aka30art.github.io/akawebsite/assets/archive/06-finite-infinity/FiniteInfinity-0026.png" alt="FINITE INFINITY — artwork 26" loading="lazy"><span class="thumb-index">26</span></button>
-<button class="gallery-thumb" type="button" data-index="26" aria-label="Open artwork 27"><img src="https://aka30art.github.io/akawebsite/assets/archive/06-finite-infinity/FiniteInfinity-0027.png" alt="FINITE INFINITY — artwork 27" loading="lazy"><span class="thumb-index">27</span></button>
-<button class="gallery-thumb" type="button" data-index="27" aria-label="Open artwork 28"><img src="https://aka30art.github.io/akawebsite/assets/archive/06-finite-infinity/FiniteInfinity-0028.png" alt="FINITE INFINITY — artwork 28" loading="lazy"><span class="thumb-index">28</span></button>
-<button class="gallery-thumb" type="button" data-index="28" aria-label="Open artwork 29"><img src="https://aka30art.github.io/akawebsite/assets/archive/06-finite-infinity/FiniteInfinity-0029.png" alt="FINITE INFINITY — artwork 29" loading="lazy"><span class="thumb-index">29</span></button>
-<button class="gallery-thumb" type="button" data-index="29" aria-label="Open artwork 30"><img src="https://aka30art.github.io/akawebsite/assets/archive/06-finite-infinity/FiniteInfinity-0030.png" alt="FINITE INFINITY — artwork 30" loading="lazy"><span class="thumb-index">30</span></button>
-<button class="gallery-thumb" type="button" data-index="30" aria-label="Open artwork 31"><img src="https://aka30art.github.io/akawebsite/assets/archive/06-finite-infinity/FiniteInfinity-0031.png" alt="FINITE INFINITY — artwork 31" loading="lazy"><span class="thumb-index">31</span></button>
-<button class="gallery-thumb" type="button" data-index="31" aria-label="Open artwork 32"><img src="https://aka30art.github.io/akawebsite/assets/archive/06-finite-infinity/FiniteInfinity-0032.png" alt="FINITE INFINITY — artwork 32" loading="lazy"><span class="thumb-index">32</span></button>
-</div><div class="collection-foot"><span class="mono">FINITE INFINITY</span><span class="mono">32 WORKS</span></div></div></article>
-<article class="collection"><button class="collection-toggle" type="button" aria-expanded="false" aria-controls="collection-07"><span class="collection-number">07</span><span class="collection-name">FaultLine</span><span class="collection-type">GENERATIVE</span><span class="collection-icon" aria-hidden="true">+</span></button><div class="collection-panel" id="collection-07" hidden><p class="pending mono">ARTWORKS TO BE ADDED</p></div></article>
-<article class="collection"><button class="collection-toggle" type="button" aria-expanded="false" aria-controls="collection-08"><span class="collection-number">08</span><span class="collection-name">STRATA</span><span class="collection-type">GENERATIVE</span><span class="collection-icon" aria-hidden="true">+</span></button><div class="collection-panel" id="collection-08" hidden><div class="gallery-grid">
-<button class="gallery-thumb" type="button" data-index="0" aria-label="Open artwork 1"><img src="https://aka30art.github.io/akawebsite/assets/archive/08-strata/STRATA-003-seed-2292051036-4096.png" alt="STRATA — artwork 1" loading="lazy"><span class="thumb-index">01</span></button>
-<button class="gallery-thumb" type="button" data-index="1" aria-label="Open artwork 2"><img src="https://aka30art.github.io/akawebsite/assets/archive/08-strata/STRATA-007-seed-2620321966-4096.png" alt="STRATA — artwork 2" loading="lazy"><span class="thumb-index">02</span></button>
-<button class="gallery-thumb" type="button" data-index="2" aria-label="Open artwork 3"><img src="https://aka30art.github.io/akawebsite/assets/archive/08-strata/STRATA-014-seed-602485965-4096.png" alt="STRATA — artwork 3" loading="lazy"><span class="thumb-index">03</span></button>
-<button class="gallery-thumb" type="button" data-index="3" aria-label="Open artwork 4"><img src="https://aka30art.github.io/akawebsite/assets/archive/08-strata/STRATA-020-seed-2771582872-4096.png" alt="STRATA — artwork 4" loading="lazy"><span class="thumb-index">04</span></button>
-<button class="gallery-thumb" type="button" data-index="4" aria-label="Open artwork 5"><img src="https://aka30art.github.io/akawebsite/assets/archive/08-strata/STRATA-022-seed-4026795083-4096.png" alt="STRATA — artwork 5" loading="lazy"><span class="thumb-index">05</span></button>
-<button class="gallery-thumb" type="button" data-index="5" aria-label="Open artwork 6"><img src="https://aka30art.github.io/akawebsite/assets/archive/08-strata/STRATA-025-seed-3491136014-4096.png" alt="STRATA — artwork 6" loading="lazy"><span class="thumb-index">06</span></button>
-<button class="gallery-thumb" type="button" data-index="6" aria-label="Open artwork 7"><img src="https://aka30art.github.io/akawebsite/assets/archive/08-strata/STRATA-028-seed-4276951889-4096.png" alt="STRATA — artwork 7" loading="lazy"><span class="thumb-index">07</span></button>
-<button class="gallery-thumb" type="button" data-index="7" aria-label="Open artwork 8"><img src="https://aka30art.github.io/akawebsite/assets/archive/08-strata/STRATA-048-seed-3305906326-4096.png" alt="STRATA — artwork 8" loading="lazy"><span class="thumb-index">08</span></button>
-</div><div class="collection-foot"><span class="mono">STRATA</span><span class="mono">08 WORKS</span></div></div></article>
-<article class="collection"><button class="collection-toggle" type="button" aria-expanded="false" aria-controls="collection-09"><span class="collection-number">09</span><span class="collection-name">Kinema</span><span class="collection-type">GENERATIVE</span><span class="collection-icon" aria-hidden="true">+</span></button><div class="collection-panel" id="collection-09" hidden><div class="gallery-grid">
-<button class="gallery-thumb" type="button" data-index="0" aria-label="Open artwork 1"><img src="https://aka30art.github.io/akawebsite/assets/archive/09-kinema/kinema-006-492086.gif" alt="Kinema — artwork 1" loading="lazy"><span class="thumb-index">01</span></button>
-<button class="gallery-thumb" type="button" data-index="1" aria-label="Open artwork 2"><img src="https://aka30art.github.io/akawebsite/assets/archive/09-kinema/kinema-009-441624.gif" alt="Kinema — artwork 2" loading="lazy"><span class="thumb-index">02</span></button>
-<button class="gallery-thumb" type="button" data-index="2" aria-label="Open artwork 3"><img src="https://aka30art.github.io/akawebsite/assets/archive/09-kinema/kinema-011-760438.gif" alt="Kinema — artwork 3" loading="lazy"><span class="thumb-index">03</span></button>
-<button class="gallery-thumb" type="button" data-index="3" aria-label="Open artwork 4"><img src="https://aka30art.github.io/akawebsite/assets/archive/09-kinema/kinema-012-512337.gif" alt="Kinema — artwork 4" loading="lazy"><span class="thumb-index">04</span></button>
-</div><div class="collection-foot"><span class="mono">KINEMA</span><span class="mono">04 WORKS</span></div></div></article>
-</div>
-</section>
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Artwork viewer" hidden>
-<button class="lightbox-close" type="button" aria-label="Close artwork viewer">×</button>
-<button class="lightbox-prev" type="button" aria-label="Previous artwork">←</button>
-<figure class="lightbox-figure"><img id="lightbox-image" src="" alt=""><figcaption><span id="lightbox-title">The Price Of Existence</span><span id="lightbox-count">01 / 09</span></figcaption></figure>
-<button class="lightbox-next" type="button" aria-label="Next artwork">→</button>
-</div>
-</main>
-<footer><div class="wrap foot"><span class="mono">Independent creative practice</span><span class="mono">© <span id="year"></span> AKASHI</span><a href="index.html">Work index ↗</a></div></footer>
-<script>
-const palettes=[{a:"rgba(255,106,0,.30)",b:"rgba(107,0,201,.34)",x:"82%",y:"78%"},{a:"rgba(255,61,117,.30)",b:"rgba(91,32,216,.34)",x:"85%",y:"74%"},{a:"rgba(255,138,0,.30)",b:"rgba(176,0,184,.34)",x:"76%",y:"84%"},{a:"rgba(232,62,140,.30)",b:"rgba(63,54,217,.34)",x:"72%",y:"77%"},{a:"rgba(255,77,28,.30)",b:"rgba(122,22,209,.34)",x:"88%",y:"82%"},{a:"rgba(240,68,181,.30)",b:"rgba(84,36,184,.34)",x:"74%",y:"88%"},{a:"rgba(255,92,53,.30)",b:"rgba(57,34,199,.34)",x:"82%",y:"70%"},{a:"rgba(217,47,145,.30)",b:"rgba(109,34,210,.34)",x:"75%",y:"80%"}];
-let previous=-1;try{previous=Number(sessionStorage.getItem('akaGradientIndex')??-1)}catch(e){}
-let choice=Math.floor(Math.random()*palettes.length);if(palettes.length>1&&choice===previous)choice=(choice+1+Math.floor(Math.random()*(palettes.length-1)))%palettes.length;
-const palette=palettes[choice];document.body.style.setProperty('--glow-a',palette.a);document.body.style.setProperty('--glow-b',palette.b);document.body.style.setProperty('--hot-x',palette.x);document.body.style.setProperty('--hot-y',palette.y);try{sessionStorage.setItem('akaGradientIndex',String(choice))}catch(e){}
-const menu=document.querySelector('.menu-button'),panel=document.querySelector('.menu-panel');
-menu.addEventListener('click',()=>{const open=panel.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close menu':'Open menu')});
-panel.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{panel.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open menu')}));
-document.getElementById('year').textContent=new Date().getFullYear();
-const collectionButtons=[...document.querySelectorAll('.collection-toggle')];
-collectionButtons.forEach(button=>button.addEventListener('click',()=>{
- const panel=document.getElementById(button.getAttribute('aria-controls'));
- const willOpen=button.getAttribute('aria-expanded')!=='true';
- collectionButtons.forEach(other=>{const otherPanel=document.getElementById(other.getAttribute('aria-controls'));other.setAttribute('aria-expanded','false');otherPanel.hidden=true;});
- button.setAttribute('aria-expanded',String(willOpen));panel.hidden=!willOpen;
-}));
-const lightbox=document.getElementById('lightbox'),lightboxImage=document.getElementById('lightbox-image'),count=document.getElementById('lightbox-count'),viewerTitle=document.getElementById('lightbox-title');
-let activeThumbs=[],current=0,returnFocus=null;
-function showArtwork(index){current=(index+activeThumbs.length)%activeThumbs.length;const img=activeThumbs[current].querySelector('img');lightboxImage.src=img.src;lightboxImage.alt=img.alt;count.textContent=String(current+1).padStart(2,'0')+' / '+String(activeThumbs.length).padStart(2,'0');}
-function openViewer(index,trigger){returnFocus=trigger;const collection=trigger.closest('.collection');activeThumbs=[...collection.querySelectorAll('.gallery-thumb')];viewerTitle.textContent=collection.querySelector('.collection-name').textContent;showArtwork(index);lightbox.hidden=false;document.body.classList.add('viewer-open');document.querySelector('.lightbox-close').focus();}
-function closeViewer(){lightbox.hidden=true;lightboxImage.src='';document.body.classList.remove('viewer-open');if(returnFocus)returnFocus.focus();}
-document.querySelectorAll('.gallery-thumb').forEach(thumb=>thumb.addEventListener('click',()=>openViewer(Number(thumb.dataset.index),thumb)));
-document.querySelector('.lightbox-close').addEventListener('click',closeViewer);
-document.querySelector('.lightbox-prev').addEventListener('click',()=>showArtwork(current-1));
-document.querySelector('.lightbox-next').addEventListener('click',()=>showArtwork(current+1));
-lightbox.addEventListener('click',event=>{if(event.target===lightbox)closeViewer();});
-document.addEventListener('keydown',event=>{if(lightbox.hidden)return;if(event.key==='Escape')closeViewer();if(event.key==='ArrowLeft')showArtwork(current-1);if(event.key==='ArrowRight')showArtwork(current+1);});
-let touchStartX=0;lightbox.addEventListener('touchstart',event=>{touchStartX=event.changedTouches[0].screenX},{passive:true});
-lightbox.addEventListener('touchend',event=>{const dx=event.changedTouches[0].screenX-touchStartX;if(Math.abs(dx)>55)showArtwork(current+(dx<0?1:-1));},{passive:true});
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="AKA30STUDIO — home">
+      <svg viewBox="0 0 108 40" role="img" aria-label="AKA monogram" focusable="false"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="miter"><path d="M2 38 L16 2 L30 38"/><path d="M8.5 26 L23.5 26"/><path d="M46 2 L46 38"/><path d="M68 2 L48 20 L68 38"/><path d="M78 38 L92 2 L106 38"/><path d="M84.5 26 L99.5 26"/></g></svg>
+      <span class="brand-text">AKA30STUDIO<small>The creative home of Akashi</small></span>
+    </a>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span class="nav-toggle-lines" aria-hidden="true"><span></span><span></span></span>
+    </button>
+  </header>
 
-</script>
-</body></html>
+  <nav class="site-nav" id="site-nav" data-open="false" aria-label="Main navigation">
+    <div class="site-nav-inner">
+      <p class="label site-nav-eyebrow">Menu</p>
+      <ul>
+          <li><a href="index.html"><span class="nav-index">01</span><span class="nav-label">Home</span></a></li>
+          <li><a href="art.html" aria-current="page"><span class="nav-index">02</span><span class="nav-label">Art</span></a></li>
+          <li><a href="prints.html"><span class="nav-index">03</span><span class="nav-label">Prints</span></a></li>
+          <li><a href="music.html"><span class="nav-index">04</span><span class="nav-label">Music</span></a></li>
+          <li><a href="dop.html"><span class="nav-index">05</span><span class="nav-label">DOP</span></a></li>
+          <li><a href="worksite-pilot.html"><span class="nav-index">06</span><span class="nav-label">Worksite Pilot</span></a></li>
+          <li><a href="studio.html"><span class="nav-index">07</span><span class="nav-label">Studio / Contact</span></a></li>
+      </ul>
+      <p class="label site-nav-foot">AKA30STUDIO — The creative home of Akashi</p>
+    </div>
+  </nav>
+  <noscript><style>.site-nav{position:static;opacity:1;visibility:visible;pointer-events:auto;background:none}.site-nav-inner{padding:7rem var(--gutter) 2rem;min-height:0}.nav-toggle{display:none}</style></noscript>
+
+  <main id="main">
+    <section class="page-hero" aria-labelledby="page-heading">
+      <div class="glow" aria-hidden="true"></div>
+      <div class="wrap">
+        <p class="kicker">02 / AKASHI30</p>
+        <h1 id="page-heading">Art</h1>
+        <p class="lede">Selected works by Akashi. Art is for looking — no prices on portfolio pages.</p>
+        <div class="stub-notice">
+          <span class="label">Placeholder section</span>
+          <p>This is a placeholder section. Portfolio collections and artwork land here in a later phase — no artwork, titles or prices have been added yet.</p>
+        </div>
+        <p class="back-row"><a class="more-link" href="index.html">&larr; Back to home</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <span class="label">AKA30STUDIO</span>
+          <h2 id="footer-line">AKA30STUDIO — the creative home of Akashi.</h2>
+          <p id="footer-note">Phase 1 — static site. Portfolio first; print shop in phase 2.</p>
+        </div>
+        <div id="footer-contact">
+          <h2>Contact</h2>
+          <p><a href="https://www.instagram.com/aka30studio/">Instagram: @aka30studio</a></p>
+          <p class="contact-note">Art prints coming soon.</p>
+        </div>
+      </div>
+      <div class="footer-base label">
+        <span>Independent creative practice</span>
+        <span>AKA30STUDIO / &copy; 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
