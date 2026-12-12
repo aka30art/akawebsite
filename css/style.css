@@ -8,13 +8,17 @@
   --black: #000000;
   --ink: #f4f1ea;
   --ink-soft: #d2cec4;
-  --muted: #aaa69d;
+  --muted: #bdb9ae;
   --rule: rgba(244, 241, 234, 0.34);
   --rule-faint: rgba(244, 241, 234, 0.18);
   --focus: #f4f1ea;
   --gutter: clamp(1.25rem, 6vw, 6rem);
   --header-height: 4.5rem;
-  --font-sans: "Helvetica Neue", Helvetica, Arial, system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Native UI fonts first: SF / Roboto / Segoe all carry real light
+     weights, so display capitals at 200 render truly thin instead of
+     falling back to a 400-only Arial/Helvetica. */
+  --font-sans: -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI",
+    "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
 }
 
@@ -75,14 +79,16 @@ h2.display {
   margin: 0;
 }
 
-h1 { font-size: clamp(3.35rem, 14vw, 10rem); }
+h1 { font-size: clamp(3rem, 13vw, 10rem); }
 
 h2 {
   font-weight: 200;
   text-transform: uppercase;
   line-height: 1.02;
   letter-spacing: 0.018em;
-  font-size: clamp(2.55rem, 10.5vw, 4.75rem);
+  /* Sized so two-word heads (Selected work, Current focus) hold one
+     line at phone width instead of breaking with dead space beside. */
+  font-size: clamp(1.95rem, 9vw, 4.75rem);
   margin: 0;
 }
 
@@ -132,14 +138,18 @@ p:last-child { margin-bottom: 0; }
 
 /* ---------- Nebula glow (homepage and Art only) ---------- */
 
-/* Every colour field fades to transparent well inside the element, so
-   the large blur has no visible boundary to turn into an arc or band. */
+/* The element never crosses a section boundary: it sits on the section's
+   bottom edge, its height is capped to the section, and a radial mask
+   fades it fully to transparent before every edge of its own box — so
+   the blur can never be cut into a straight line or strip. It still
+   bleeds off the right edge of the screen, where there is no boundary. */
 .glow {
   position: absolute;
   right: -34vw;
-  bottom: -24%;
+  bottom: 0;
   width: min(118vw, 1040px);
   aspect-ratio: 1;
+  max-height: 100%;
   pointer-events: none;
   background:
     radial-gradient(circle at 68% 66%, rgba(255, 132, 70, 0.34) 0%, rgba(255, 132, 70, 0.13) 22%, rgba(255, 132, 70, 0) 48%),
@@ -147,7 +157,9 @@ p:last-child { margin-bottom: 0; }
     radial-gradient(circle at 44% 44%, rgba(99, 67, 226, 0.42) 0%, rgba(99, 67, 226, 0.16) 34%, rgba(99, 67, 226, 0) 66%),
     radial-gradient(circle at 52% 52%, rgba(39, 27, 128, 0.48) 0%, rgba(39, 27, 128, 0.18) 42%, rgba(39, 27, 128, 0) 74%);
   filter: blur(72px) saturate(1.12);
-  opacity: 0.82;
+  -webkit-mask-image: radial-gradient(closest-side at 50% 52%, #000 45%, transparent 96%);
+  mask-image: radial-gradient(closest-side at 50% 52%, #000 45%, transparent 96%);
+  opacity: 0.8;
   animation: glow-drift 28s ease-in-out infinite alternate;
 }
 
@@ -168,33 +180,28 @@ p:last-child { margin-bottom: 0; }
 
 section {
   position: relative;
-  padding: clamp(3.75rem, 9vw, 7.5rem) 0;
+  padding: clamp(2.5rem, 6vw, 5rem) 0 clamp(2.25rem, 5vw, 4.5rem);
 }
 
-/* The section head carries the single rule between sections. */
+/* The section head carries the single rule between sections. Number,
+   heading, note and body all share one left edge. */
 .section-head {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  column-gap: 1rem;
-  align-items: baseline;
   border-top: 1px solid var(--rule);
   padding-top: 1.125rem;
-  margin-bottom: clamp(2rem, 6vw, 4rem);
+  margin-bottom: clamp(1.75rem, 5vw, 3.5rem);
 }
 
 .section-index {
+  display: block;
   font-family: var(--font-mono);
   font-size: 0.6875rem;
   line-height: 1.5;
   letter-spacing: 0.27em;
   color: var(--muted);
-  padding-top: 0.45rem;
+  margin-bottom: 0.7rem;
 }
 
-.section-head h2 { min-width: 0; }
-
 .section-note {
-  grid-column: 1 / -1;
   max-width: 38rem;
   color: var(--ink-soft);
   font-size: 1rem;
@@ -355,17 +362,21 @@ section {
 .site-nav a[aria-current="page"] .nav-index { color: var(--ink); }
 .site-nav a:not([aria-current="page"]) .nav-label { color: var(--ink-soft); }
 
-.site-nav-foot { margin-top: clamp(1rem, 3vh, 2rem); }
+.site-nav-foot {
+  margin-top: clamp(1rem, 3vh, 2rem);
+  text-wrap: balance;
+}
 
 /* ---------- Hero / statement ---------- */
 
+/* Phone: content starts near the top so eyebrow, title, lead line and
+   supporting copy share the first screen. Wider screens restore the
+   full-height centred statement (see the 720px media query). */
 .hero {
-  min-height: calc(100svh - var(--header-height));
   display: flex;
   flex-direction: column;
-  justify-content: center;
   overflow: hidden;
-  padding: clamp(3.5rem, 9vh, 7rem) 0 clamp(4rem, 10vh, 7rem);
+  padding: clamp(2.25rem, 6vh, 4.5rem) 0 clamp(2.75rem, 6.5vh, 5rem);
 }
 
 .hero .wrap,
@@ -375,14 +386,14 @@ section {
 }
 
 .hero .kicker,
-.page-hero .kicker { margin-bottom: clamp(1.25rem, 4vh, 2.5rem); }
+.page-hero .kicker { margin-bottom: clamp(1rem, 3vh, 2rem); }
 
 .hero h1 { max-width: 11ch; }
 
 .hero-rule {
   border: 0;
   border-top: 1px solid var(--rule);
-  margin: clamp(2rem, 5vh, 3.25rem) 0 clamp(1.75rem, 4vh, 2.75rem);
+  margin: clamp(1.5rem, 4vh, 2.75rem) 0 clamp(1.25rem, 3.5vh, 2.25rem);
 }
 
 .hero-cols {
@@ -400,16 +411,14 @@ section {
 
 /* Interior pages use the same register without a long empty screen. */
 .page-hero {
-  min-height: min(58svh, 38rem);
   display: flex;
   flex-direction: column;
-  justify-content: center;
   overflow: hidden;
-  padding: clamp(3rem, 8vh, 5.5rem) 0 clamp(3rem, 7vh, 5rem);
+  padding: clamp(2.25rem, 6vh, 4rem) 0 clamp(2.5rem, 6vh, 4.5rem);
 }
 
 .page-hero h1 { max-width: 12ch; }
-.page-hero .lede { margin-top: clamp(1.5rem, 4vh, 2.5rem); }
+.page-hero .lede { margin-top: clamp(1.25rem, 3.5vh, 2.25rem); }
 
 /* ---------- Artwork ---------- */
 
@@ -453,12 +462,9 @@ section {
 }
 
 /* Captions start exactly at the image edge; number and series sit on
-   one quiet meta line above the title. */
-.work-caption {
-  border-top: 1px solid var(--rule-faint);
-  padding-top: 0.875rem;
-  margin-top: 0.875rem;
-}
+   one quiet meta line above the title. No rule here — the frame's own
+   border is the single hairline. */
+.work-caption { margin-top: 1rem; }
 
 .work-meta {
   display: flex;
@@ -494,7 +500,6 @@ section {
   margin-top: 2.5rem;
   padding: 1rem 0;
   border-top: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule-faint);
   font-family: var(--font-mono);
   font-size: 0.75rem;
   line-height: 1.5;
@@ -508,6 +513,8 @@ section {
 
 .venture-list { list-style: none; margin: 0; padding: 0; }
 
+/* Rows carry a top rule; the last row leaves no rule to pair with the
+   next section head across the spacing band. */
 .venture-row {
   position: relative;
   display: grid;
@@ -515,10 +522,10 @@ section {
   column-gap: 1rem;
   row-gap: 0.55rem;
   align-items: start;
-  border-bottom: 1px solid var(--rule-faint);
+  border-top: 1px solid var(--rule-faint);
   padding: 1.375rem 0;
 }
-.venture-row:first-child { border-top: 1px solid var(--rule-faint); }
+.venture-row:first-child { border-top: 0; padding-top: 0.25rem; }
 
 .venture-index {
   font-family: var(--font-mono);
@@ -534,11 +541,14 @@ section {
   margin-bottom: 0.35rem;
 }
 
+/* Sized so the longest title (Worksite Pilot) holds one line at phone
+   width, same size for every venture. */
 .venture-main h3 {
   font-weight: 200;
-  font-size: clamp(2rem, 9vw, 3.75rem);
-  letter-spacing: 0.018em;
+  font-size: clamp(1.55rem, 7.8vw, 3rem);
+  letter-spacing: 0.012em;
   line-height: 1.02;
+  white-space: nowrap;
 }
 
 .venture-text {
@@ -592,8 +602,7 @@ section {
   max-width: 42rem;
   margin-top: clamp(2.25rem, 6vh, 3.5rem);
   border-top: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule-faint);
-  padding: 1.125rem 0 1.25rem;
+  padding: 1.125rem 0 0.25rem;
 }
 
 .page-action .label {
@@ -634,7 +643,7 @@ section {
 
 .site-footer {
   border-top: 1px solid var(--rule);
-  padding: clamp(3rem, 7vw, 5rem) 0 1.75rem;
+  padding: clamp(2.5rem, 6vw, 4.5rem) 0 1.75rem;
 }
 
 .footer-grid {
@@ -654,6 +663,7 @@ section {
   line-height: 1.08;
   max-width: 18ch;
   margin-bottom: 0.85rem;
+  text-wrap: balance;
 }
 
 #footer-note {
@@ -686,6 +696,7 @@ section {
 }
 #footer-contact a:hover { border-bottom-color: var(--ink); color: var(--ink); }
 
+/* Two deliberate lines on phone; each line never wraps internally. */
 .footer-base {
   display: flex;
   flex-direction: column;
@@ -695,6 +706,7 @@ section {
   font-size: 0.625rem;
   letter-spacing: 0.22em;
 }
+.footer-base span { white-space: nowrap; }
 
 /* ---------- Reveal on scroll (JS adds .reveal-ready) ---------- */
 
@@ -717,7 +729,18 @@ section {
   .brand-text { font-size: 0.8125rem; }
   .brand-text small { display: block; }
 
+  .hero {
+    min-height: calc(100svh - var(--header-height));
+    justify-content: center;
+    padding: clamp(3.5rem, 9vh, 7rem) 0 clamp(4rem, 10vh, 7rem);
+  }
   .hero h1 { font-size: clamp(5rem, 11vw, 10rem); }
+
+  .page-hero {
+    min-height: min(58svh, 38rem);
+    justify-content: center;
+    padding: clamp(3rem, 8vh, 5.5rem) 0 clamp(3rem, 7vh, 5rem);
+  }
   .page-hero h1 { font-size: clamp(4.5rem, 10vw, 9rem); }
 
   .hero-cols {
@@ -737,20 +760,24 @@ section {
 }
 
 @media (min-width: 900px) {
+  /* Number above heading on the left; note sits in its own column,
+     bottom-aligned with the heading. */
   .section-head {
-    grid-template-columns: 3.5rem minmax(0, 1fr) minmax(17rem, 24rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(17rem, 22rem);
     column-gap: clamp(1.5rem, 3vw, 3rem);
-    align-items: baseline;
   }
+  .section-index { grid-column: 1; grid-row: 1; }
+  .section-head h2 { grid-column: 1; grid-row: 2; min-width: 0; }
   .section-note {
-    grid-column: auto;
-    margin: 0;
-    padding-top: 0.35rem;
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: end;
+    margin: 0 0 0.35rem;
   }
 
   .glow {
     right: -18vw;
-    bottom: -28%;
     width: min(82vw, 1040px);
   }
 }
@@ -766,6 +793,7 @@ section {
     padding: 1.5rem 0;
   }
   .venture-index { padding-top: 0; align-self: start; margin-top: 0.45rem; }
+  .venture-main h3 { font-size: clamp(2rem, 3.1vw, 3rem); }
   .venture-text,
   .venture-link { grid-column: auto; }
   .venture-link {

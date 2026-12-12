@@ -6,13 +6,13 @@
   },
   "currentFocus": {
     "body": [
-      "The portfolio leads.",
-      "Prints, music, DOP and Worksite Pilot sit alongside the art, each with its own look."
+      "Art and prints lead.",
+      "Music, DOP and Worksite Pilot sit alongside, each with its own look."
     ],
     "heading": "Current focus"
   },
   "footer": {
-    "line": "AKA30STUDIO — the creative home of Akashi.",
+    "line": "The creative home of Akashi.",
     "note": "Art, prints, music, DOP and Worksite Pilot under one roof."
   },
   "nav": [
@@ -126,7 +126,7 @@
         "href": "dop.html",
         "key": "dop",
         "lead": "Streetwear",
-        "text": "DOP streetwear.",
+        "text": "DOP — Distance Over Peak streetwear.",
         "title": "DOP"
       },
       {
