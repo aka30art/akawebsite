@@ -1,4 +1,4 @@
-/* AKA30STUDIO — Phase 1, dark redesign
+/* AKA30STUDIO — dark studio site
    Loads data/content.json and renders the data-driven sections.
    Navigation is static in every page; this script runs the
    full-screen numbered menu, marks the current page, fills
@@ -45,31 +45,37 @@
     host.innerHTML = html;
   }
 
+  function workItemHtml(item, i) {
+    var frame = item.image
+      ? '<div class="work-frame"><img src="' + escapeHtml(item.image) +
+        '" alt="' + escapeHtml(item.alt || item.label) + '" loading="lazy"></div>'
+      : '<div class="work-frame work-frame--empty" role="img" aria-label="' +
+        escapeHtml(item.label) + '"><span>' + escapeHtml(item.label) + "</span></div>";
+    var number = item.number || pad2(i + 1);
+    return '<li class="work-item reveal">' + frame +
+      '<div class="work-caption">' +
+      '<div class="work-meta">' +
+      '<span class="work-number">' + escapeHtml(number) + "</span>" +
+      (item.tag ? '<span class="label work-tag">' + escapeHtml(item.tag) + "</span>" : "") +
+      "</div>" +
+      "<h3>" + escapeHtml(item.label) + "</h3>" +
+      "<p>" + escapeHtml(item.note) + "</p>" +
+      "</div></li>";
+  }
+
   function renderSelectedWork(data) {
-    var list = el("selected-work-list");
-    if (!list || !data.selectedWork) { return; }
+    if (!data.selectedWork) { return; }
     var items = data.selectedWork.items || [];
-    list.innerHTML = items.map(function (item, i) {
-      var frame = item.image
-        ? '<div class="work-frame"><img src="' + escapeHtml(item.image) +
-          '" alt="' + escapeHtml(item.alt || item.label) + '" loading="lazy"></div>'
-        : '<div class="work-frame work-frame--placeholder" role="img" aria-label="' +
-          escapeHtml(item.label) + '"><span>' + escapeHtml(item.label) + "</span></div>";
-      var number = item.number || pad2(i + 1);
-      return '<li class="work-item reveal">' + frame +
-        '<div class="work-caption">' +
-        '<span class="work-number">' + escapeHtml(number) + "</span>" +
-        "<div>" +
-        (item.tag ? '<span class="label work-tag">' + escapeHtml(item.tag) + "</span>" : "") +
-        "<h3>" + escapeHtml(item.label) + "</h3>" +
-        "<p>" + escapeHtml(item.note) + "</p>" +
-        "</div></div></li>";
-    }).join("");
+    ["selected-work-list", "art-work-list"].forEach(function (id) {
+      var list = el(id);
+      if (list) { list.innerHTML = items.map(workItemHtml).join(""); }
+    });
     var intro = el("selected-work-intro");
     if (intro && data.selectedWork.intro) { intro.textContent = data.selectedWork.intro; }
     var more = el("selected-work-more");
     if (more && data.selectedWork.moreLabel && data.selectedWork.moreHref) {
-      more.textContent = data.selectedWork.moreLabel;
+      more.innerHTML = "<span>" + escapeHtml(data.selectedWork.moreLabel) +
+        '</span><span aria-hidden="true">&rarr;</span>';
       more.setAttribute("href", data.selectedWork.moreHref);
     }
   }
