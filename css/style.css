@@ -438,6 +438,12 @@ section {
   overflow: hidden;
 }
 
+/* The Price Of Existence pieces are 3:4 with a cream matte in the image;
+   keep their full matte instead of cropping top and bottom. */
+.work-grid--pairs .work-frame {
+  aspect-ratio: 3 / 4;
+}
+
 .work-frame img {
   width: 100%;
   height: 100%;
