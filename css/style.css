@@ -784,6 +784,8 @@ section {
 
 @media (min-width: 1024px) {
   .work-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* Four-piece sections sit as a clean 2 x 2 instead of 3 + 1. */
+  .work-grid--pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
   .venture-row {
     grid-template-columns: 3.5rem minmax(15rem, 1.05fr) minmax(18rem, 1fr) auto;

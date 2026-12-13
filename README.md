@@ -69,8 +69,8 @@ and `prefers-reduced-motion` support.
 Live in repo `aka30art/akawebsite` (GitHub Pages, main branch root),
 replacing the previous AKASHI Visual Archive site at the user's instruction.
 Backup of the previous site: branch `backup/2026-12-12-pre-aka30studio`
-(commit ed829c2b). The three launch images are inlined as data URIs in
-`index.html`, `art.html` and `data/content.json` because the push route
-accepts UTF-8 text only; originals live in the local working copy. Old
-files not part of this site (about.html, assets/archive/, butterfly
-images) remain in the repo unlinked until cleaned up.
+(commit ed829c2b). Artwork images are inlined as data URIs in the HTML and
+`data/content.json` because the push route accepts UTF-8 text only;
+originals live in the local working copy. Old files not part of this site
+(about.html, assets/archive/, butterfly images) remain in the repo
+unlinked until cleaned up.

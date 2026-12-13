@@ -2,8 +2,9 @@
    Loads data/content.json and renders the data-driven sections.
    Navigation is static in every page; this script runs the
    full-screen numbered menu, marks the current page, fills
-   statement / selected work / ventures / current focus / footer
-   from the JSON, and reveals sections on scroll. */
+   statement / selected work / Ex Nihilo / The Price Of Existence /
+   ventures / current focus / footer from the JSON, and reveals
+   sections on scroll. */
 
 (function () {
   "use strict";
@@ -63,21 +64,43 @@
       "</div></li>";
   }
 
-  function renderSelectedWork(data) {
-    if (!data.selectedWork) { return; }
-    var items = data.selectedWork.items || [];
-    ["selected-work-list", "art-work-list"].forEach(function (id) {
+  /* One work section (grid + intro + link row) from a content block.
+     The same block can render on more than one page. */
+  function renderWorkSection(block, listIds, introId, moreId) {
+    if (!block) { return; }
+    var items = block.items || [];
+    listIds.forEach(function (id) {
       var list = el(id);
       if (list) { list.innerHTML = items.map(workItemHtml).join(""); }
     });
-    var intro = el("selected-work-intro");
-    if (intro && data.selectedWork.intro) { intro.textContent = data.selectedWork.intro; }
-    var more = el("selected-work-more");
-    if (more && data.selectedWork.moreLabel && data.selectedWork.moreHref) {
-      more.innerHTML = "<span>" + escapeHtml(data.selectedWork.moreLabel) +
+    var intro = el(introId);
+    if (intro && block.intro) { intro.textContent = block.intro; }
+    var more = el(moreId);
+    if (more && block.moreLabel && block.moreHref) {
+      more.innerHTML = "<span>" + escapeHtml(block.moreLabel) +
         '</span><span aria-hidden="true">&rarr;</span>';
-      more.setAttribute("href", data.selectedWork.moreHref);
+      more.setAttribute("href", block.moreHref);
+      if (block.moreExternal) { more.setAttribute("rel", "noopener"); }
     }
+  }
+
+  function renderSelectedWork(data) {
+    renderWorkSection(data.selectedWork,
+      ["selected-work-list", "art-work-list"],
+      "selected-work-intro", "selected-work-more");
+  }
+
+  function renderExNihilo(data) {
+    renderWorkSection(data.exNihilo,
+      ["ex-nihilo-list", "art-ex-nihilo-list"],
+      "ex-nihilo-intro", "ex-nihilo-more");
+    renderWorkSection(data.exNihilo, [],
+      "art-ex-nihilo-intro", "art-ex-nihilo-more");
+  }
+
+  function renderPriceOfExistence(data) {
+    renderWorkSection(data.priceOfExistence,
+      ["art-price-list"], "art-price-intro", "art-price-more");
   }
 
   function renderVentures(data) {
@@ -232,6 +255,8 @@
       .then(function (data) {
         renderStatement(data);
         renderSelectedWork(data);
+        renderExNihilo(data);
+        renderPriceOfExistence(data);
         renderVentures(data);
         renderFocus(data);
         renderFooter(data);
