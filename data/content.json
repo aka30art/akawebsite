@@ -7,13 +7,13 @@
   "currentFocus": {
     "body": [
       "Art and prints lead.",
-      "Music, DOP and Worksite Pilot sit alongside, each with its own look."
+      "Music and DOP sit alongside, each with its own look."
     ],
     "heading": "Current focus"
   },
   "footer": {
     "line": "The creative home of Akashi.",
-    "note": "Art, prints, music, DOP and Worksite Pilot under one roof."
+    "note": "Art, prints, music and DOP under one roof."
   },
   "nav": [
     {
@@ -35,10 +35,6 @@
     {
       "href": "dop.html",
       "label": "DOP"
-    },
-    {
-      "href": "worksite-pilot.html",
-      "label": "Worksite Pilot"
     },
     {
       "href": "studio.html",
@@ -87,15 +83,15 @@
   },
   "statement": {
     "body": [
-      "AKA30STUDIO is the parent studio and digital home for Akashi's portfolio and ventures — art first, then prints, music, DOP and Worksite Pilot.",
+      "AKA30STUDIO is the parent studio and digital home for Akashi's portfolio and ventures — art first, then prints, music and DOP.",
       "Each venture keeps its own look. This site is the quiet front door: art is for looking, prints are for buying."
     ],
     "heading": "One home for the work.",
-    "kicker": "Art first / Five ventures"
+    "kicker": "Art first / Four ventures"
   },
   "ventures": {
     "heading": "Ventures",
-    "intro": "Five areas under one roof. Each keeps its own look.",
+    "intro": "Four areas under one roof. Each keeps its own look.",
     "items": [
       {
         "cta": "View art",
@@ -128,14 +124,6 @@
         "lead": "Streetwear",
         "text": "DOP — Distance Over Peak streetwear.",
         "title": "DOP"
-      },
-      {
-        "cta": "View Worksite Pilot",
-        "href": "worksite-pilot.html",
-        "key": "worksite-pilot",
-        "lead": "Software",
-        "text": "Worksite Pilot — the yard and worksite app.",
-        "title": "Worksite Pilot"
       }
     ]
   }

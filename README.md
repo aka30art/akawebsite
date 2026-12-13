@@ -26,7 +26,6 @@ art.html              AKASHI30 launch selection
 prints.html           Art prints
 music.html            AKA music
 dop.html              DOP, with a link to the DOP site
-worksite-pilot.html   Worksite Pilot
 studio.html           Studio and contact
 css/style.css         Shared dark studio stylesheet
 js/main.js            Content rendering, full-screen menu, reveal on scroll
