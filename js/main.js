@@ -1,10 +1,11 @@
-/* AKA30STUDIO — dark studio site
+/* aka30 Studio — ORBITAL
    Loads data/content.json and renders the data-driven sections.
    Navigation is static in every page; this script runs the
    full-screen numbered menu, marks the current page, fills
-   statement / selected work / Ex Nihilo / The Price Of Existence /
-   ventures / current focus / footer from the JSON, and reveals
-   sections on scroll. */
+   disciplines / selected work / Ex Nihilo / The Price Of
+   Existence / shop / current focus / footer from the JSON,
+   and reveals sections on scroll. No-JS fallbacks in the
+   HTML match the rendered output. */
 
 (function () {
   "use strict";
@@ -25,33 +26,12 @@
 
   /* ---------- Renderers ---------- */
 
-  function renderStatement(data) {
-    var host = el("statement");
-    if (!host || !data.statement) { return; }
-    var s = data.statement;
-    var body = s.body || [];
-    var html = "";
-    if (s.kicker) { html += '<p class="kicker">' + escapeHtml(s.kicker) + "</p>"; }
-    if (s.heading) {
-      html += '<h1 id="statement-heading">' + escapeHtml(s.heading) + "</h1>";
-    }
-    html += '<hr class="hero-rule">';
-    html += '<div class="hero-cols">';
-    body.forEach(function (para, i) {
-      html += i === 0
-        ? '<p class="lede">' + escapeHtml(para) + "</p>"
-        : "<p>" + escapeHtml(para) + "</p>";
-    });
-    html += "</div>";
-    host.innerHTML = html;
-  }
-
   function workItemHtml(item, i) {
     var frame = item.image
       ? '<div class="work-frame"><img src="' + escapeHtml(item.image) +
         '" alt="' + escapeHtml(item.alt || item.label) + '" loading="lazy"></div>'
-      : '<div class="work-frame work-frame--empty" role="img" aria-label="' +
-        escapeHtml(item.label) + '"><span>' + escapeHtml(item.label) + "</span></div>";
+      : '<div class="work-frame" role="img" aria-label="' +
+        escapeHtml(item.label) + '"></div>';
     var number = item.number || pad2(i + 1);
     return '<li class="work-item reveal">' + frame +
       '<div class="work-caption">' +
@@ -78,7 +58,7 @@
     var more = el(moreId);
     if (more && block.moreLabel && block.moreHref) {
       more.innerHTML = "<span>" + escapeHtml(block.moreLabel) +
-        '</span><span aria-hidden="true">&rarr;</span>';
+        '</span><span class="arrow" aria-hidden="true">&rarr;</span>';
       more.setAttribute("href", block.moreHref);
       if (block.moreExternal) { more.setAttribute("rel", "noopener"); }
     }
@@ -88,6 +68,7 @@
     renderWorkSection(data.selectedWork,
       ["selected-work-list", "art-work-list"],
       "selected-work-intro", "selected-work-more");
+    /* Art page intro/link row are static (they differ from homepage). */
   }
 
   function renderExNihilo(data) {
@@ -103,24 +84,31 @@
       ["art-price-list"], "art-price-intro", "art-price-more");
   }
 
-  function renderVentures(data) {
-    var list = el("venture-list");
-    if (!list || !data.ventures) { return; }
-    var items = data.ventures.items || [];
-    list.innerHTML = items.map(function (v, i) {
-      return '<li class="venture-row reveal">' +
-        '<span class="venture-index">' + pad2(i + 1) + "</span>" +
-        '<div class="venture-main">' +
+  function renderShop(data) {
+    renderWorkSection(data.shop,
+      ["shop-list"], "shop-intro", "shop-more");
+  }
+
+  function renderDisciplines(data) {
+    var list = el("discipline-list");
+    if (!list || !data.disciplines) { return; }
+    list.innerHTML = (data.disciplines.items || []).map(function (v, i) {
+      return '<li class="discipline-row reveal">' +
+        '<span class="discipline-index">' + pad2(i + 1) + "</span>" +
+        '<div class="discipline-main">' +
         '<span class="label">' + escapeHtml(v.lead) + "</span>" +
         "<h3>" + escapeHtml(v.title) + "</h3>" +
         "</div>" +
-        '<p class="venture-text">' + escapeHtml(v.text) + "</p>" +
-        '<a class="venture-link" href="' + escapeHtml(v.href) + '">' +
-        escapeHtml(v.cta) + ' <span aria-hidden="true">&rarr;</span></a>' +
+        '<p class="discipline-text">' + escapeHtml(v.text) + "</p>" +
+        '<a class="discipline-link" href="' + escapeHtml(v.href) + '">' +
+        escapeHtml(v.cta) +
+        ' <span class="arrow" aria-hidden="true">&rarr;</span></a>' +
         "</li>";
     }).join("");
-    var intro = el("ventures-intro");
-    if (intro && data.ventures.intro) { intro.textContent = data.ventures.intro; }
+    var intro = el("disciplines-intro");
+    if (intro && data.disciplines.intro) {
+      intro.textContent = data.disciplines.intro;
+    }
   }
 
   function renderFocus(data) {
@@ -138,10 +126,7 @@
         ? '<a href="' + escapeHtml(data.contact.href) + '">' +
           escapeHtml(data.contact.body) + "</a>"
         : escapeHtml(data.contact.body);
-      contact.innerHTML = "<h2>Contact</h2><p>" + body + "</p>" +
-        (data.contact.note
-          ? '<p class="contact-note">' + escapeHtml(data.contact.note) + "</p>"
-          : "");
+      contact.innerHTML = "<h2>Contact</h2><p>" + body + "</p>";
     }
     var line = el("footer-line");
     if (line && data.footer) { line.textContent = data.footer.line; }
@@ -149,11 +134,9 @@
     if (note && data.footer) { note.textContent = data.footer.note; }
   }
 
-  function markCurrentPage(data) {
-    var nav = document.querySelector(".site-nav");
-    if (!nav || !data.nav) { return; }
+  function markCurrentPage() {
     var here = window.location.pathname.split("/").pop() || "index.html";
-    nav.querySelectorAll("a").forEach(function (a) {
+    document.querySelectorAll(".site-nav a, .header-nav a").forEach(function (a) {
       var href = a.getAttribute("href");
       if (href === here || (here === "" && href === "index.html")) {
         a.setAttribute("aria-current", "page");
@@ -253,14 +236,14 @@
         return response.json();
       })
       .then(function (data) {
-        renderStatement(data);
+        renderDisciplines(data);
         renderSelectedWork(data);
         renderExNihilo(data);
         renderPriceOfExistence(data);
-        renderVentures(data);
+        renderShop(data);
         renderFocus(data);
         renderFooter(data);
-        markCurrentPage(data);
+        markCurrentPage();
         document.documentElement.setAttribute("data-content", "loaded");
         initReveal();
       })
@@ -272,6 +255,7 @@
   }
 
   initMenu();
+  markCurrentPage();
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", loadContent);
   } else {
