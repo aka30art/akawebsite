@@ -31,16 +31,16 @@
     }
   ],
   "disciplines": {
-    "heading": "Disciplines",
-    "intro": "Four disciplines, one creative system. Each keeps its own look.",
+    "heading": "What happens here",
+    "intro": "Art, music, streetwear and prints. Four things, one studio — each with its own look.",
     "items": [
       {
         "key": "art",
-        "lead": "AKASHI30",
+        "lead": "AKA",
         "title": "Art",
         "href": "art.html",
         "cta": "View art",
-        "text": "Visual worlds and image-making. Selected works by Akashi — art is for looking."
+        "text": "Pictures first. Generative work and collections, made to be looked at."
       },
       {
         "key": "music",
@@ -48,7 +48,7 @@
         "title": "Music",
         "href": "music.html",
         "cta": "Listen",
-        "text": "Sound, production and releases. AKA music — releases and projects."
+        "text": "Beats and songs under the AKA name. New releases land here."
       },
       {
         "key": "dop",
@@ -56,7 +56,7 @@
         "title": "DOP",
         "href": "dop.html",
         "cta": "View DOP",
-        "text": "DOP — Distance Over Peak streetwear."
+        "text": "Distance Over Peak. Streetwear with its own attitude."
       },
       {
         "key": "shop",
@@ -64,13 +64,13 @@
         "title": "E-Shop",
         "href": "shop.html",
         "cta": "View e-shop",
-        "text": "Digital and physical prints from the AKASHI30 portfolio."
+        "text": "Prints from the studio. First release is on its way."
       }
     ]
   },
   "selectedWork": {
-    "heading": "Selected work",
-    "intro": "LAMELLA — laminated light. The current print selection from @aka30studio.",
+    "heading": "Latest work",
+    "intro": "LAMELLA — light, layered. The newest pieces from @aka30studio.",
     "items": [
       {
         "number": "02",
@@ -102,7 +102,7 @@
   },
   "exNihilo": {
     "heading": "Ex Nihilo",
-    "intro": "A generative collection of 30 pieces on Transient Labs. Free mint — 14 of 30 minted.",
+    "intro": "30 generative pieces on Transient Labs, free to mint. 14 gone so far.",
     "items": [
       {
         "number": "006",
@@ -135,7 +135,7 @@
   },
   "priceOfExistence": {
     "heading": "The Price Of Existence",
-    "intro": "Four 1/1 pieces on Transient Labs, 0.01 ETH each.",
+    "intro": "Four one-of-one pieces on Transient Labs, 0.01 ETH each.",
     "items": [
       {
         "number": "01",
@@ -232,10 +232,10 @@
     "moreExternal": true
   },
   "currentFocus": {
-    "heading": "Current focus",
+    "heading": "Right now",
     "body": [
-      "Art and prints lead.",
-      "Music and DOP sit alongside, each with its own look."
+      "Art and prints are front and centre.",
+      "Music and DOP run alongside, each doing its own thing."
     ]
   },
   "contact": {
@@ -245,6 +245,6 @@
   },
   "footer": {
     "line": "The creative home of Akashi.",
-    "note": "Art, music, DOP and the e-shop under one roof."
+    "note": "Art, music, DOP and prints — all under one roof."
   }
 }
